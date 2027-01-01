@@ -68,19 +68,28 @@
   width: 100%;
 }
 
-/* Stands on the top edge of the cards below the title */
-.perch {
-  bottom: calc(-1 * var(--space-2xl) - 2px);
+.decoration {
+  bottom: -14px;
   pointer-events: none;
   position: absolute;
-  right: 176px;
-  width: 88px;
+  right: 172px;
+  width: 124px;
+}
+
+.flower {
+  bottom: -20px;
+  width: 84px;
 }
 
 @media (max-width: 767px) {
-  .perch {
-    right: 12px;
-    width: 84px;
+  .decoration {
+    bottom: -20px;
+    right: 8px;
+    width: 92px;
+  }
+
+  .flower {
+    width: 64px;
   }
 }
 

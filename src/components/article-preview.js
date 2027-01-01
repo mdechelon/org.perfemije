@@ -4,14 +4,14 @@ import { GatsbyImage } from 'gatsby-plugin-image'
 import { renderRichText } from 'gatsby-source-contentful/rich-text'
 
 import Tags from './tags'
-import blueTitLeft from '../images/blue-tit-left.webp'
-import blueTitRight from '../images/blue-tit-right.webp'
 import sunflower from '../images/sunflower.webp'
+import swallows from '../images/swallows.webp'
+import swallowsPair from '../images/swallows-pair.webp'
 import * as styles from './article-preview.module.css'
 
-// Photo sitting on top of the cards, next to the section title
-const perches = {
-  '/vjersha': blueTitRight,
+// Photo next to the section title
+const decorations = {
+  '/vjersha': swallowsPair,
   '/artikuj': sunflower,
 }
 
@@ -21,7 +21,7 @@ const ArticlePreview = ({ posts, linkName, esIndex }) => {
 
   return (
    <section id="chapters" className={`about section-${linkName ? linkName.substring(1) : "all"}`}>
-   <div className={styles.h2}> <h2>{linkName ? linkName.substring(1): ""} per femije {esIndex ? "- Te Fundit" : "- Lista e plote" } </h2> {esIndex && <Link to={`${linkName}`} > shiko to gjitha →</Link> }<img className={styles.perch} src={perches[linkName] || blueTitLeft} alt="" /></div>
+   <div className={styles.h2}> <h2>{linkName ? linkName.substring(1): ""} per femije {esIndex ? "- Te Fundit" : "- Lista e plote" } </h2> {esIndex && <Link to={`${linkName}`} > shiko to gjitha →</Link> }<img className={`${styles.decoration} ${linkName === '/artikuj' ? styles.flower : ''}`} src={decorations[linkName] || swallows} alt="" /></div>
       <ul className={styles.articleList}>
         {posts.map((post) => {
           return (

@@ -86,14 +86,14 @@ ul.grid {
   }
 
   ul.grid::before {
-    aspect-ratio: 512 / 394;
-    background: url('../images/blue-tit-left.webp') center / contain no-repeat;
-    bottom: calc(100% - 2px);
+    aspect-ratio: 320 / 210;
+    background: url('../images/swallows.webp') center / contain no-repeat;
+    bottom: calc(100% + 2px);
     content: '';
     pointer-events: none;
     position: absolute;
     right: 48px;
-    width: 120px;
+    width: 130px;
   }
 }
 
