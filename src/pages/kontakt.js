@@ -12,7 +12,10 @@ class KontaktIndex extends React.Component {
 
     return (
       <Layout location={this.props.location}>
-        <Seo title="Kontakt" />
+        <Seo
+          title="Kontakt"
+          description="Na kontaktoni për çdo pyetje, korrigjim, kritikë apo përgëzim rreth këngëve dhe vjershave për fëmijë në PerFemije.org."
+        />
         <Kontakt
 
                           title={kontakt.title}

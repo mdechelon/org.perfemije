@@ -12,7 +12,10 @@ class MbeshtetIndex extends React.Component {
 
     return (
       <Layout location={this.props.location}>
-        <Seo title={mbeshtet.title} />
+        <Seo
+          title={mbeshtet.title}
+          description="Mbështetni projektin PerFemije.org dhe ndihmoni që këngët dhe vjershat shqipe për fëmijë të mbeten falas për të gjithë."
+        />
          <Mbeshtet
                   image={mbeshtet.image}
                   title={mbeshtet.title}

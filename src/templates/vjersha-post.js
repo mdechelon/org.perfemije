@@ -12,6 +12,7 @@ import Seo from '../components/seo'
 import Layout from '../components/layout'
 import Intro from '../components/intro'
 import Tags from '../components/tags'
+import { postSeo } from '../utils/post-seo'
 import * as styles from './blog-post.module.css'
 import * as styles2 from '../components/intro.module.css'
 
@@ -21,10 +22,6 @@ class VjershaPostTemplate extends React.Component {
     const post = get(this.props, 'data.contentfulVjersha')
     const previous = get(this.props, 'data.previous')
     const next = get(this.props, 'data.next')
-//    const plainTextDescription = post.description ? documentToPlainTextString(
-//       JSON.parse(post.description.raw)
-//    ) : ""
-    const plainTextDescription = ""
     const plainTextBody = documentToPlainTextString(JSON.parse(post.body.raw))
     const { minutes: timeToRead } = readingTime(plainTextBody)
     //console.log(post.publishDate);
@@ -48,11 +45,7 @@ class VjershaPostTemplate extends React.Component {
 
     return (
       <Layout location={this.props.location}>
-        <Seo
-          title={"Vjersha për fëmijët e mi në shqip | " + post.title + " | Këngë, vjersha, përralla, lojëra për fëmijë, vjersha për fëmijë në shqip" }
-          description={plainTextDescription + plainTextBody}
-          image={`https:\/\/www.perfemije.org${post.heroImage.resize.src}`}
-        />
+        <Seo {...postSeo(post, 'Vjersha')} />
         <Intro
           image={post.heroImage?.gatsbyImage}
           videoUrl={post.videoUrl}

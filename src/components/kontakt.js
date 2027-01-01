@@ -9,7 +9,7 @@ const Kontakt = ({ title, description }) => (
  <section id="misioni" className="about">
  <div className="goside">
  <ul className="grid">
-  <li class="large" alt=""><h3>{title}</h3>
+  <li class="large" alt=""><h1>{title}</h1>
            <p>{renderRichText(description)}</p></li>
   <li className="large"><ContactForm /></li>
  </ul>

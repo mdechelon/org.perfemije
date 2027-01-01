@@ -11,7 +11,10 @@ class ArtikujIndex extends React.Component {
     const posts = get(this, 'props.data.allContentfulArtikuj.nodes')
     return (
       <Layout location={this.props.location}>
-        <Seo title="Artikuj për fëmijë" />
+        <Seo
+          title="Artikuj për fëmijë në shqip"
+          description="Artikuj për fëmijë, prindër dhe mësues në gjuhën shqipe."
+        />
         <div>
         <ArticlePreview posts={posts} linkName="/artikuj" />
         </div>

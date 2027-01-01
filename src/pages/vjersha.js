@@ -11,7 +11,10 @@ class VjershaIndex extends React.Component {
     const posts = get(this, 'props.data.allContentfulVjersha.nodes')
     return (
       <Layout location={this.props.location}>
-        <Seo title="Vjersha për fëmijë" />
+        <Seo
+          title="Vjersha për fëmijë në shqip"
+          description="Vjersha për fëmijë në shqip nga folklori shqiptar. Vjersha të bukura për t'i lexuar së bashku dhe për t'i mësuar përmendësh."
+        />
         <div>
         <ArticlePreview posts={posts} linkName="/vjersha" />
         </div>

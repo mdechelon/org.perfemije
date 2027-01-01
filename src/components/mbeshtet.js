@@ -9,7 +9,7 @@ const Mbeshtet = ({ image, title, description }) => (
  <section id="mbeshtet" className="about">
  <div className="goside">
  <ul className="grid">
-  <li className="large" alt=""><h3>{title}</h3>
+  <li className="large" alt=""><h1>{title}</h1>
            {renderRichText(description)}</li>
          <li className="small" alt="">
          <div style={{width: "100px", margin: "20%"}}> {image && (
