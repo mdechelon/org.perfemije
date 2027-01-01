@@ -1,0 +1,147 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Sends the perfemije.org contact form to info@perfemije.org
+
+# Deploy:
+#   aws cloudformation deploy --region eu-west-1 --stack-name perfemije-contact-form --template-file contact-form/template.yml --capabilities CAPABILITY_IAM
+# Then copy the FormUrl output into src/components/contact-form.js
+
+Parameters:
+  Email:
+    Type: String
+    Default: info@perfemije.org
+  EmailDomain:
+    Type: String
+    Default: perfemije.org
+  SiteOrigin:
+    Type: String
+    Default: https://www.perfemije.org
+
+Resources:
+  Role:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: { Service: lambda.amazonaws.com }
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - !Sub arn:${AWS::Partition}:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
+      Policies:
+        - PolicyName: send-email
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: ses:SendEmail
+                Resource:
+                  - !Sub arn:${AWS::Partition}:ses:${AWS::Region}:${AWS::AccountId}:identity/${EmailDomain}
+                  - !Sub arn:${AWS::Partition}:ses:${AWS::Region}:${AWS::AccountId}:identity/${Email}
+
+  Function:
+    Type: AWS::Lambda::Function
+    Properties:
+      Runtime: nodejs22.x
+      Handler: index.handler
+      Role: !GetAtt Role.Arn
+      Timeout: 10
+      Environment:
+        Variables:
+          EMAIL: !Ref Email
+      Code:
+        ZipFile: |
+          const { SESv2Client, SendEmailCommand } = require('@aws-sdk/client-sesv2')
+          const ses = new SESv2Client()
+          const reply = (statusCode) => ({ statusCode })
+          const text = (value, max) =>
+            typeof value === 'string' ? value.trim().slice(0, max) : ''
+
+          exports.handler = async (event) => {
+            let data
+            try {
+              const body = event.isBase64Encoded
+                ? Buffer.from(event.body, 'base64').toString()
+                : event.body
+              data = JSON.parse(body) || {}
+            } catch {
+              return reply(400)
+            }
+            // Only spam robots fill in the hidden field: pretend it worked
+            if (data.website) return reply(204)
+
+            const name = text(data.name, 100).replace(/\s+/g, ' ')
+            const email = text(data.email, 200)
+            const message = text(data.message, 5000)
+            if (!name || !message || !/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(email)) {
+              return reply(400)
+            }
+
+            const utf8 = (Data) => ({ Data, Charset: 'UTF-8' })
+            await ses.send(new SendEmailCommand({
+              FromEmailAddress: process.env.EMAIL,
+              Destination: { ToAddresses: [process.env.EMAIL] },
+              ReplyToAddresses: [email],
+              Content: {
+                Simple: {
+                  Subject: utf8(`Mesazh nga ${name}`),
+                  Body: { Text: utf8(`Emri: ${name}\nEmail: ${email}\n\n${message}`) },
+                },
+              },
+            }))
+            return reply(204)
+          }
+
+  Logs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub /aws/lambda/${Function}
+      RetentionInDays: 30
+
+  Api:
+    Type: AWS::ApiGatewayV2::Api
+    Properties:
+      Name: perfemije-contact-form
+      ProtocolType: HTTP
+      CorsConfiguration:
+        AllowOrigins: [!Ref SiteOrigin]
+        AllowMethods: [POST]
+        AllowHeaders: [content-type]
+
+  Integration:
+    Type: AWS::ApiGatewayV2::Integration
+    Properties:
+      ApiId: !Ref Api
+      IntegrationType: AWS_PROXY
+      IntegrationUri: !GetAtt Function.Arn
+      PayloadFormatVersion: '2.0'
+
+  Route:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref Api
+      RouteKey: POST /
+      Target: !Sub integrations/${Integration}
+
+  Stage:
+    Type: AWS::ApiGatewayV2::Stage
+    Properties:
+      ApiId: !Ref Api
+      StageName: $default
+      AutoDeploy: true
+      # Keeps robots from flooding the inbox
+      DefaultRouteSettings:
+        ThrottlingRateLimit: 1
+        ThrottlingBurstLimit: 5
+
+  Permission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref Function
+      Action: lambda:InvokeFunction
+      Principal: apigateway.amazonaws.com
+      SourceArn: !Sub arn:${AWS::Partition}:execute-api:${AWS::Region}:${AWS::AccountId}:${Api}/*
+
+Outputs:
+  FormUrl:
+    Value: !Sub ${Api.ApiEndpoint}/

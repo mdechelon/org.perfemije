@@ -1,47 +1,21 @@
 import React from 'react'
-import { graphql } from 'gatsby'
-import get from 'lodash/get'
+import { Link } from 'gatsby'
 
 import Seo from '../components/seo'
 import Layout from '../components/layout'
-import Hero from '../components/hero'
-import ArticlePreview from '../components/article-preview'
 
-class BlogIndex extends React.Component {
-  render() {
-    const posts = get(this, 'props.data.allContentfulBlogPost.nodes')
-
-    return (
-      <Layout location={this.props.location}>
-        <Seo title="Vjersha per femije, vjersha per femije ne shqip, kenge per femije, kenge ne shqip, vjersha ne shqip, per femije" />
-        <ArticlePreview posts={posts} />
-      </Layout>
-    )
-  }
-}
+// The songs used to be listed here too. They now live only at /kenge/.
+const BlogIndex = () => (
+  <Layout>
+    <Seo
+      title="Këngë për fëmijë"
+      path="/kenge/"
+      meta={[{ 'http-equiv': 'refresh', content: '0; url=/kenge/' }]}
+    />
+    <p style={{ padding: '48px 24px', textAlign: 'center' }}>
+      <Link to="/kenge/">Këngë për fëmijë →</Link>
+    </p>
+  </Layout>
+)
 
 export default BlogIndex
-
-export const pageQuery = graphql`
-  query BlogIndexQuery {
-    allContentfulBlogPost(sort: { publishDate: DESC }) {
-      nodes {
-        title
-        slug
-        publishDate(formatString: "MMMM Do, YYYY")
-        tags
-        heroImage {
-          gatsbyImage(
-            layout: FULL_WIDTH
-            placeholder: BLURRED
-            width: 424
-            height: 212
-          )
-        }
-        description {
-          raw
-        }
-      }
-    }
-  }
-`

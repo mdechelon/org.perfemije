@@ -11,8 +11,11 @@ class ArtikujIndex extends React.Component {
     const posts = get(this, 'props.data.allContentfulArtikuj.nodes')
     return (
       <Layout location={this.props.location}>
-        <Seo title="Artikuj per femije" />
-        <div style={{paddingTop: "60px"}}>
+        <Seo
+          title="Artikuj për fëmijë në shqip"
+          description="Artikuj për fëmijë, prindër dhe mësues në gjuhën shqipe."
+        />
+        <div>
         <ArticlePreview posts={posts} linkName="/artikuj" />
         </div>
       </Layout>
@@ -28,7 +31,7 @@ export const pageQuery = graphql`
       nodes {
         title
         slug
-        publishDate(formatString: "MMMM Do, YYYY")
+        publishDate(formatString: "D MMMM YYYY", locale: "sq")
         heroImage {
           gatsbyImage(
             layout: FULL_WIDTH

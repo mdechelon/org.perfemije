@@ -16,10 +16,10 @@ const Footer = () => (
   <Container as="footer">
     <div>
     <ul>
-              <li><Link to="https://www.facebook.com/vjershadhekengeperfemije/" target="_blank"> <FontAwesomeIcon icon={faFacebookSquare} /></Link></li>
-                    <li><a href="https://www.instagram.com/vjershadhekengeperfemije" target="_blank"> <FontAwesomeIcon icon={faInstagramSquare} /></a></li>
+              <li><Link to="https://www.facebook.com/vjershadhekengeperfemije/" target="_blank" aria-label="Facebook"> <FontAwesomeIcon icon={faFacebookSquare} /></Link></li>
+                    <li><a href="https://www.instagram.com/vjershadhekengeperfemije" target="_blank" aria-label="Instagram"> <FontAwesomeIcon icon={faInstagramSquare} /></a></li>
             </ul>
-            <p>Lexoni <i>Vjersha Shqiptare per Femije</i> ne internet</p>
+            <p>Lexoni <i>Vjersha Shqiptare për Fëmijë</i> në internet</p>
             <p>&copy; 2020 - {getDate()} Populli</p>
     </div>
   </Container>

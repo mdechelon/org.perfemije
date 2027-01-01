@@ -5,8 +5,9 @@ require("dotenv").config({
 module.exports = {
   siteMetadata: {
     siteUrl: "https://www.perfemije.org/",
-    title: "Vjersha per femije ne shqip, Kenge per femije ne shqip",
-    description: "Vjersha per femije ne shqip, kenge per femije ne shqip, perralla per femije ne shqip, flasim shqip",
+    siteName: "Për Fëmijë",
+    title: "Vjersha për fëmijë në shqip, Këngë për fëmijë në shqip",
+    description: "Vjersha, këngë dhe artikuj për fëmijë në shqip. Një hapësirë falas ku fëmijët, prindërit dhe mësuesit praktikojnë gjuhën e bukur shqipe.",
   },
   plugins: [
     "gatsby-transformer-sharp",

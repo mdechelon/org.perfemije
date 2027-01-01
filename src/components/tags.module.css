@@ -1,11 +1,13 @@
 .tags {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--space-md);
 }
 
 .tag {
-  background-color: var(--black-fade-5);
-  border-radius: var(--radius-sm);
+  background-color: var(--sun-light);
+  border-radius: 999px;
+  color: var(--text-color);
   line-height: var(--solid);
-  padding: var(--space-sm) var(--space-md);
+  padding: 6px 12px;
 }

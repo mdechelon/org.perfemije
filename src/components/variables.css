@@ -1,7 +1,8 @@
 :root {
   /* primitives */
   /* font-family */
-  --font-sans: 'Inter var', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+  --font-display: 'Baloo 2', 'Trebuchet MS', sans-serif;
+  --font-sans: 'Nunito', 'Inter var', -apple-system, BlinkMacSystemFont, 'Segoe UI',
     Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
     'Segoe UI Symbol';
   --font-monospace: SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
@@ -12,9 +13,23 @@
   --white: #fff;
   --black: #000;
   --black-fade-5: rgba(0, 0, 0, 0.05);
+  --blue-light: #dff2fc;
+  --blue-dark: #1b669c;
+  --blue-deep: #1a5580;
+  --sky-light: #e6f7fd;
+  --sun: #ffc93c;
+  --sun-light: #fff0c2;
+  --cream: #fffdf6;
+  --navy: #1d3a57;
 
   /* radii */
   --radius-sm: 4px;
+  --radius-md: 14px;
+  --radius-lg: 24px;
+
+  /* shadows */
+  --shadow: 0 4px 16px rgba(29, 58, 87, 0.1);
+  --shadow-lifted: 0 12px 28px rgba(29, 58, 87, 0.18);
 
   /* spacing */
   --space-sm: 4px;
@@ -54,13 +69,14 @@
 
   /* tokens */
   /* colors */
-  --primary: #4a90e2;
-  --background: var(--white);
+  --primary: var(--blue-dark);
+  --background: var(--cream);
   --border: var(--black-fade-5);
 
   /* text */
   /* color */
-  --text-color: var(--black);
+  --text-color: var(--navy);
+  --text-soft: #55708a;
   /* size */
   --text-lead: var(--text-lg);
   --text-prose: var(--text-md);
@@ -70,7 +86,8 @@
 
   /* size */
   --size-gutter: var(--space-2xl);
-  --size-logo: var(--space-2xl-2);
+  --size-logo: 54px;
+  --size-header: 76px;
   --size-max-width: 80rem;
 }
 

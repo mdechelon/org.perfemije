@@ -11,8 +11,11 @@ class KengeIndex extends React.Component {
     const posts = get(this, 'props.data.allContentfulBlogPost.nodes')
     return (
       <Layout location={this.props.location}>
-        <Seo title="Kenge Per Femije" />
-        <div style={{paddingTop: "60px"}}>
+        <Seo
+          title="Këngë për fëmijë në shqip"
+          description="Këngë për fëmijë në shqip, me video dhe tekst. Dëgjoni dhe këndoni së bashku këngë të bukura shqipe për fëmijë."
+        />
+        <div>
         <ArticlePreview posts={posts} linkName="/kenge" />
         </div>
       </Layout>
@@ -28,7 +31,7 @@ export const pageQuery = graphql`
       nodes {
         title
         slug
-        publishDate(formatString: "MMMM Do, YYYY")
+        publishDate(formatString: "D MMMM YYYY", locale: "sq")
         tags
         heroImage {
           gatsbyImage(

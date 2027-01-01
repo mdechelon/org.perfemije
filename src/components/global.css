@@ -47,7 +47,8 @@ h3,
 h4,
 h5,
 h6 {
-  font-weight: var(--semibold);
+  font-family: var(--font-display);
+  font-weight: var(--bold);
   line-height: var(--dense);
 }
 
@@ -58,6 +59,13 @@ a {
 
 a:hover {
   color: var(--primary);
+}
+
+a:focus-visible,
+button:focus-visible {
+  border-radius: var(--radius-sm);
+  outline: 3px solid var(--blue-dark);
+  outline-offset: 3px;
 }
 
 a.active {

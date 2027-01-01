@@ -12,6 +12,7 @@ import Seo from '../components/seo'
 import Layout from '../components/layout'
 import Intro from '../components/intro'
 import Tags from '../components/tags'
+import { postSeo } from '../utils/post-seo'
 import * as styles from './blog-post.module.css'
 import * as styles2 from '../components/intro.module.css'
 
@@ -21,9 +22,6 @@ class BlogPostTemplate extends React.Component {
     const post = get(this.props, 'data.contentfulBlogPost')
     const previous = get(this.props, 'data.previous')
     const next = get(this.props, 'data.next')
-    const plainTextDescription = documentToPlainTextString(
-      post.description ? JSON.parse(post.description.raw) : ""
-    )
     const plainTextBody = documentToPlainTextString(JSON.parse(post.body.raw))
     const { minutes: timeToRead } = readingTime(plainTextBody)
     //console.log(post.publishDate);
@@ -47,11 +45,7 @@ class BlogPostTemplate extends React.Component {
 
     return (
       <Layout location={this.props.location}>
-        <Seo
-          title={"Kenge per femije ne shqip | " + post.title + " | Kenge, vjersha, perralla, lorja per femije, vjersha per femije ne shqip" }
-          description={plainTextDescription + plainTextBody}
-          image={`https:\/\/www.perfemije.org${post.heroImage.resize.src}`}
-        />
+        <Seo {...postSeo(post, 'Këngë')} />
         <Intro
           image={post.heroImage?.gatsbyImage}
           videoUrl={post.videoUrl}

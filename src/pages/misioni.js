@@ -12,7 +12,10 @@ class MisioniIndex extends React.Component {
 
     return (
       <Layout location={this.props.location}>
-        <Seo title="Misioni" />
+        <Seo
+          title="Misioni"
+          description="Për Fëmijë është një hapësirë që i kushtohet fëmijëve, me vjersha, këngë dhe materiale të zgjedhura për të mësuar gjuhën e bukur shqipe."
+        />
          <Misioni
                   image={mission.image}
                   title={mission.title}

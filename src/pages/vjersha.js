@@ -11,8 +11,11 @@ class VjershaIndex extends React.Component {
     const posts = get(this, 'props.data.allContentfulVjersha.nodes')
     return (
       <Layout location={this.props.location}>
-        <Seo title="Vjersha per femije" />
-        <div style={{paddingTop: "60px"}}>
+        <Seo
+          title="Vjersha për fëmijë në shqip"
+          description="Vjersha për fëmijë në shqip nga folklori shqiptar. Vjersha të bukura për t'i lexuar së bashku dhe për t'i mësuar përmendësh."
+        />
+        <div>
         <ArticlePreview posts={posts} linkName="/vjersha" />
         </div>
       </Layout>
@@ -28,7 +31,7 @@ export const pageQuery = graphql`
       nodes {
         title
         slug
-        publishDate(formatString: "MMMM Do, YYYY")
+        publishDate(formatString: "D MMMM YYYY", locale: "sq")
         heroImage {
           gatsbyImage(
             layout: FULL_WIDTH

@@ -3,7 +3,7 @@ import { GatsbyImage } from 'gatsby-plugin-image'
 
 import * as styles from './intro.module.css'
 
-const getYoutubeEmbedUrl = (videoUrl) => {
+export const getYoutubeEmbedUrl = (videoUrl) => {
   try {
     const url = new URL(videoUrl)
     const videoId =
@@ -35,7 +35,7 @@ const Intro = ({ image, videoUrl, title }) => (
             frameBorder="0"
             allow="autoplay; encrypted-media"
             allowFullScreen
-            title="video"
+            title={title}
           />
           <div className={styles.youtubeBottomMask} aria-hidden="true" />
         </div>
