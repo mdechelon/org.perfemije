@@ -86,7 +86,7 @@
 
   /* size */
   --size-gutter: var(--space-2xl);
-  --size-logo: 44px;
+  --size-logo: 54px;
   --size-header: 76px;
   --size-max-width: 80rem;
 }
