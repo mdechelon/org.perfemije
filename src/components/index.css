@@ -75,6 +75,7 @@ ul.grid {
   box-shadow: var(--shadow);
   display: flex;
   flex-wrap: wrap;
+  gap: var(--space-2xl-2);
   margin: var(--space-2xl) 0 0;
   padding: var(--space-2xl-2);
   position: relative;

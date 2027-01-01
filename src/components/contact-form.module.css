@@ -1,0 +1,91 @@
+.form {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.form p {
+  margin: 0;
+}
+
+.field {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.field label {
+  font-family: var(--font-display);
+  font-weight: var(--semibold);
+}
+
+.field input,
+.field textarea {
+  background: var(--white);
+  border: 2px solid #7fa3bd;
+  border-radius: var(--radius-md);
+  color: var(--text-color);
+  font: inherit;
+  padding: 10px 14px;
+  width: 100%;
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+.field input:focus,
+.field textarea:focus {
+  border-color: var(--blue-dark);
+  outline: 3px solid var(--blue-light);
+}
+
+.field [aria-invalid='true'] {
+  border-color: #b3261e;
+}
+
+.error {
+  color: #b3261e;
+  font-size: var(--text-md);
+}
+
+.error a {
+  text-decoration: underline;
+}
+
+.note {
+  color: var(--text-soft);
+  font-size: var(--text-md);
+}
+
+.sent {
+  background: var(--sun-light);
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+}
+
+.button {
+  background: var(--sun);
+  border: 0;
+  border-radius: 999px;
+  box-shadow: 0 5px 0 #dba313;
+  color: var(--text-color);
+  cursor: pointer;
+  font: var(--bold) var(--text-xl) var(--font-display);
+  justify-self: start;
+  margin-bottom: 5px;
+  padding: 12px 36px;
+}
+
+.button:active {
+  box-shadow: none;
+  transform: translateY(5px);
+}
+
+.button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.trap {
+  left: -9999px;
+  position: absolute;
+}
