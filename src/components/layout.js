@@ -8,7 +8,7 @@ import './index.css'
 import Seo from './seo'
 import Navigation from './navigation'
 import Footer from './footer'
-import { FooterHills } from './meadow'
+import { FooterHills, Rainbow } from './meadow'
 
 class Template extends React.Component {
   render() {
@@ -27,7 +27,10 @@ class Template extends React.Component {
         <Seo />
         <Navigation />
        <main id="page-wrap">{children}</main>
-        <FooterHills />
+        <div className="footer-edge">
+          <Rainbow />
+          <FooterHills />
+        </div>
         <Footer />
       </div>
     )

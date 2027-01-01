@@ -237,10 +237,25 @@ HERO
 /*--------------
 FOOTER
 ---------------*/
+.footer-edge {
+  --hills: clamp(80px, 8.4vw, 160px);
+  position: relative;
+}
+
+.rainbow {
+  bottom: max(10px, 1vw, 3.4vw - 32px);
+  left: calc(50% + max(126px, 13.3vw));
+  pointer-events: none;
+  position: absolute;
+  transform: translateX(-50%);
+  width: clamp(76px, 11vw, 150px);
+}
+
 .footer-hills {
   display: block;
-  height: clamp(80px, 8.4vw, 160px);
+  height: var(--hills);
   margin-bottom: -3px;
+  position: relative;
   width: 100%;
 }
 

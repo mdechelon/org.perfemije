@@ -24,6 +24,20 @@ export const Sun = () => (
   </svg>
 )
 
+const rainbowColors = ['#ff6b6b', '#ff9f43', '#ffd93d', '#6bcb77', '#4dabf7', '#5c7cfa', '#b57edc']
+
+// Stands on the golden edge; the hill hides its feet
+export const Rainbow = () => (
+  <svg className="rainbow" viewBox="0 0 150 90" aria-hidden="true">
+    {rainbowColors.map((color, i) => {
+      const r = 72 - i * 5.5
+      return (
+        <path key={color} d={`M${75 - r} 90V75a${r} ${r} 0 0 1 ${2 * r} 0V90`} fill="none" stroke={color} strokeWidth="6" />
+      )
+    })}
+  </svg>
+)
+
 // Golden edge above the footer
 export const FooterHills = () => (
   <svg className="footer-hills" viewBox="0 0 1440 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
