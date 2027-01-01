@@ -4,7 +4,8 @@
   max-width: var(--size-max-width);
   align-items: center;
   margin: 0 auto;
-  padding: var(--space-2xl) var(--size-gutter);
+  height: var(--size-header);
+  padding: 0 var(--size-gutter);
 }
 /* old navigation
 .navigation {
@@ -34,7 +35,9 @@
 
 .logoLink {
   display: flex;
-  font-weight: var(--medium);
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: var(--bold);
   align-items: center;
   flex-direction: row;
   flex-shrink: 0;
@@ -63,7 +66,32 @@
   }
 } */
 
+.radioButton {
+  background: var(--sun-light);
+  border: 0;
+  border-radius: 999px;
+  color: var(--text-color);
+  cursor: pointer;
+  font: var(--bold) var(--text-md) var(--font-sans);
+  padding: 10px 20px;
+}
+
+.radioButton:hover {
+  background: var(--sun);
+}
+
+.radioOn {
+  background: var(--blue-dark);
+  color: var(--white);
+}
+
+.radioOn:hover {
+  background: var(--blue-deep);
+}
+
 .logo {
+  background-color: var(--blue-dark);
+  border-radius: 50%;
   height: var(--size-logo);
   width: var(--size-logo);
   display: block;

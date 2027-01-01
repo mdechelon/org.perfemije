@@ -19,17 +19,18 @@ var styles1 =  {
 
   },
   bmBurgerBars: {
-    background: '#bdc3c7'
+    background: '#1b669c',
+    borderRadius: '4px'
   },
   bmBurgerBarsHover: {
-    background: '#a90000'
+    background: '#ffc93c'
   },
   bmCrossButton: {
     height: '24px',
     width: '24px'
   },
   bmCross: {
-    background: '#bdc3c7'
+    background: '#1b669c'
   },
   bmMenuWrap: {
     position: 'fixed',
@@ -39,7 +40,7 @@ var styles1 =  {
     top: '0px'
   },
   bmMenu: {
-    background: '#444',
+    background: '#fffdf6',
    padding: '0',
    margin: '0',
    width: '100%'
@@ -50,20 +51,17 @@ var styles1 =  {
   //},
   bmItemList: {
     //color: '#b8b7ad',
-    padding: '3em',
-    fontWeight: '500',
-    font: 'normal 16px "Open Sans", sans-serif'
+    padding: '3em 1.5em'
   },
   bmItem: {
     //display: 'inline-block'
-    padding: '1em',
-    textTransform: 'uppercase'
+    padding: '0.6em 1em'
   },
   bmOverlay: {
   position:'fixed',
   //width: '500px',
     height: '100%',
-    background: 'rgba(0, 0, 0, 0.7)',
+    background: 'rgba(29, 58, 87, 0.5)',
     right: '0px',
     top: '0px'
   }
@@ -128,19 +126,8 @@ const Navigation = () => {
 
     <button
       onClick={toggleRadio}
-      className={styles.radioButton}
+      className={`${styles.radioButton} ${radioOn ? styles.radioOn : ''}`}
       aria-label={radioOn ? 'Turn off music radio' : 'Turn on music radio'}
-      style={{
-        padding: '0.5em 1em',
-        marginRight: '1em',
-        backgroundColor: radioOn ? '#a90000' : '#bdc3c7',
-        color: '#fff',
-        border: 'none',
-        borderRadius: '4px',
-        cursor: 'pointer',
-        fontWeight: 'bold',
-        textTransform: 'uppercase'
-      }}
     >
       {radioOn ? '🎵 Radio ON' : '🎵 Radio OFF'}
     </button>

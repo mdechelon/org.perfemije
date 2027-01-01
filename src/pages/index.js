@@ -25,7 +25,7 @@ class RootIndex extends React.Component {
           title={author.name}
           content={author.shortBio}
         />
-        <div style={{backgroundColor: "#fff"}}>
+        <div>
         <ArticlePreview posts={tetePosts} linkName="/kenge" esIndex="1"/>
 
         <ArticlePreview posts={teteVjersha} linkName="/vjersha" esIndex="1" />

@@ -12,7 +12,7 @@ class VjershaIndex extends React.Component {
     return (
       <Layout location={this.props.location}>
         <Seo title="Vjersha per femije" />
-        <div style={{paddingTop: "60px"}}>
+        <div>
         <ArticlePreview posts={posts} linkName="/vjersha" />
         </div>
       </Layout>

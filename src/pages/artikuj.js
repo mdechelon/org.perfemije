@@ -12,7 +12,7 @@ class ArtikujIndex extends React.Component {
     return (
       <Layout location={this.props.location}>
         <Seo title="Artikuj per femije" />
-        <div style={{paddingTop: "60px"}}>
+        <div>
         <ArticlePreview posts={posts} linkName="/artikuj" />
         </div>
       </Layout>
