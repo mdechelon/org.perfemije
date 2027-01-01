@@ -48,7 +48,7 @@ class ArtikujPostTemplate extends React.Component {
     return (
       <Layout location={this.props.location}>
         <Seo
-          title={"Artikuj per femije ne shqip | " + post.title + " | Kenge, vjersha, perralla, lorja per femije, vjersha per femije ne shqip" }
+          title={"Artikuj për fëmijë në shqip | " + post.title + " | Këngë, vjersha, përralla, lojëra për fëmijë, vjersha për fëmijë në shqip" }
           description={plainTextDescription + plainTextBody}
           image={`https:\/\/www.perfemije.org${post.heroImage.resize.src}`}
         />

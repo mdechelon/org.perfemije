@@ -13,7 +13,7 @@ class BlogIndex extends React.Component {
 
     return (
       <Layout location={this.props.location}>
-        <Seo title="Vjersha per femije, vjersha per femije ne shqip, kenge per femije, kenge ne shqip, vjersha ne shqip, per femije" />
+        <Seo title="Vjersha për fëmijë, vjersha për fëmijë në shqip, këngë për fëmijë, këngë në shqip, vjersha në shqip, për fëmijë" />
         <ArticlePreview posts={posts} />
       </Layout>
     )

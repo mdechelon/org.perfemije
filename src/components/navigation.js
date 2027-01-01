@@ -121,7 +121,7 @@ const Navigation = () => {
   <nav role="navigation" className={styles.container} aria-label="Main">
     <Link to="/" className={styles.logoLink}>
       <span className={styles.logo} />
-      <span className={styles.navigationItem}> Per Femije</span>
+      <span className={styles.navigationItem}> Për Fëmijë</span>
     </Link>
 
     <button
@@ -138,20 +138,20 @@ const Navigation = () => {
           </Link>
 
             <Link to="/kenge/"  >
-            Kenge per femije
+            Këngë për fëmijë
           </Link>
           <Link to="/vjersha/"  >
-            Vjersha per femije
+            Vjersha për fëmijë
           </Link>
           <Link to="/artikuj/"  >
-            Artikuj per femije
+            Artikuj për fëmijë
           </Link>
 
         <Link to="/misioni/" >
           Misioni
         </Link>
          <Link to="/dhuro/" >
-                  Mbeshtet
+                  Mbështet
                 </Link>
 
             <Link to="/kontakt/"  >

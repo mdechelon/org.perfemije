@@ -11,7 +11,7 @@ class KengeIndex extends React.Component {
     const posts = get(this, 'props.data.allContentfulBlogPost.nodes')
     return (
       <Layout location={this.props.location}>
-        <Seo title="Kenge Per Femije" />
+        <Seo title="Këngë Për Fëmijë" />
         <div>
         <ArticlePreview posts={posts} linkName="/kenge" />
         </div>

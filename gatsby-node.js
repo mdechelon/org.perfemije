@@ -1,5 +1,17 @@
 const path = require('path')
 
+// Contentful has the site's main title as "Vjersha Shqiptare Per Femije".
+// This can be removed once the title is corrected there.
+exports.createResolvers = ({ createResolvers }) => {
+  createResolvers({
+    ContentfulPerson: {
+      name: {
+        resolve: (source) => source.name?.replace('Per Femije', 'Për Fëmijë'),
+      },
+    },
+  })
+}
+
 exports.createPages = async ({ graphql, actions, reporter }) => {
   const { createPage } = actions
 

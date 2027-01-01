@@ -9,6 +9,12 @@ import swallows from '../images/swallows.webp'
 import swallowsPair from '../images/swallows-pair.webp'
 import * as styles from './article-preview.module.css'
 
+const sectionNames = {
+  '/kenge': 'Këngë',
+  '/vjersha': 'Vjersha',
+  '/artikuj': 'Artikuj',
+}
+
 // Photo next to the section title
 const decorations = {
   '/vjersha': swallowsPair,
@@ -21,7 +27,7 @@ const ArticlePreview = ({ posts, linkName, esIndex }) => {
 
   return (
    <section id="chapters" className={`about section-${linkName ? linkName.substring(1) : "all"}`}>
-   <div className={styles.h2}> <h2>{linkName ? linkName.substring(1): ""} per femije {esIndex ? "- Te Fundit" : "- Lista e plote" } </h2> {esIndex && <Link to={`${linkName}`} > shiko to gjitha →</Link> }<img className={`${styles.decoration} ${linkName === '/artikuj' ? styles.flower : ''}`} src={decorations[linkName] || swallows} alt="" /></div>
+   <div className={styles.h2}> <h2>{sectionNames[linkName] || ""} për fëmijë {esIndex ? "- Të Fundit" : "- Lista e plotë" } </h2> {esIndex && <Link to={`${linkName}`} > shiko të gjitha →</Link> }<img className={`${styles.decoration} ${linkName === '/artikuj' ? styles.flower : ''}`} src={decorations[linkName] || swallows} alt="" /></div>
       <ul className={styles.articleList}>
         {posts.map((post) => {
           return (

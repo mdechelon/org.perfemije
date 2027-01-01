@@ -11,7 +11,7 @@ class VjershaIndex extends React.Component {
     const posts = get(this, 'props.data.allContentfulVjersha.nodes')
     return (
       <Layout location={this.props.location}>
-        <Seo title="Vjersha per femije" />
+        <Seo title="Vjersha për fëmijë" />
         <div>
         <ArticlePreview posts={posts} linkName="/vjersha" />
         </div>
