@@ -49,7 +49,7 @@ export const pageQuery = graphql`
       nodes {
         title
         slug
-        publishDate(formatString: "MMMM Do, YYYY")
+        publishDate(formatString: "D MMMM YYYY", locale: "sq")
         tags
         heroImage {
           gatsbyImage(
@@ -68,7 +68,7 @@ export const pageQuery = graphql`
        nodes {
           title
           slug
-          publishDate(formatString: "MMMM Do, YYYY")
+          publishDate(formatString: "D MMMM YYYY", locale: "sq")
           tags
           heroImage {
             gatsbyImage(
@@ -87,7 +87,7 @@ export const pageQuery = graphql`
       nodes {
         title
         slug
-        publishDate(formatString: "MMMM Do, YYYY")
+        publishDate(formatString: "D MMMM YYYY", locale: "sq")
         tags
         heroImage {
           gatsbyImage(

@@ -81,6 +81,14 @@
   width: 84px;
 }
 
+/* Less room between the title and the link */
+@media (min-width: 768px) and (max-width: 1000px) {
+  .decoration {
+    bottom: 0;
+    width: 60px;
+  }
+}
+
 @media (max-width: 767px) {
   .decoration {
     bottom: -20px;
